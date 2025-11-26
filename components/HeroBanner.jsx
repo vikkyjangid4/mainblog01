@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { utils } from '../utils/api'
 
 // Default images
@@ -68,14 +67,10 @@ const HeroBanner = ({ banners = [] }) => {
     >
       {/* Background Image */}
       <div className="absolute inset-0">
-        <Image
+        <img
           src={banners.length > 0 ? utils.getImageUrl(currentBanner.image_url) : currentBanner.image_url}
           alt={currentBanner.title}
-          fill
-          className="object-cover transition-all duration-500 group-hover:scale-105"
-          priority
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 80vw"
-          quality={85}
+          className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
           loading="eager"
           onError={(e) => {
             e.target.style.display = 'none';

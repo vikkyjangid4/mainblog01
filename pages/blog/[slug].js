@@ -316,7 +316,7 @@ const shareTitle = blog ? blog.title : "";
           blog.tags.map((tag, index) => (
             <meta key={index} property="article:tag" content={tag.trim()} />
           ))}
-        <link rel="canonical" href={`https://boganto.com ${blog.slug}`} />
+        <link rel="canonical" href={`https://boganto.com/blog/${blog.slug}`} />
         {blog.featured_image && (
           <>
             <link
@@ -704,8 +704,8 @@ const shareTitle = blog ? blog.title : "";
                         setBlog(null);
                         setRelatedBooks([]);
                         setRelatedArticles([]);
-                        // Ensure no double /blog/blog/ in URL
-                        const cleanSlug = article.slug.replace(/^\/blog\//, '');
+                        // Ensure no double /blog/blog/ in URL - remove any leading /blog/ or blog/ from slug
+                        const cleanSlug = article.slug.replace(/^(\/)?blog\//, '');
                         router.push(`/blog/${cleanSlug}`);
                       }}
                     >

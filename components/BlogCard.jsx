@@ -1,6 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { Calendar, Eye, Tag } from 'lucide-react'
 import { utils } from '../utils/api'
 
@@ -15,11 +14,10 @@ const BlogCard = ({ blog, featured = false }) => {
       {/* Image */}
       <div className="relative h-48 overflow-hidden">
         {blog.featured_image ? (
-          <Image
+          <img
             src={utils.getImageUrl(blog.featured_image)}
             alt={blog.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
               e.target.style.display = 'none';
               e.target.onerror = null;

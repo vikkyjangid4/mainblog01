@@ -6,13 +6,13 @@ const nextConfig = {
   reactStrictMode: true,
 
   images: {
-    // Enable optimization in production, disable only for local development if needed
-    unoptimized: false,
+    // Disable image optimization completely to use direct /uploads/* URLs
+    unoptimized: true,
     
-    // Domain configuration for Image Optimization
+    // Domain configuration for Image Optimization (kept for compatibility)
     domains: ['localhost', 'boganto.com', 'www.boganto.com'],
     
-    // Remote patterns for external and local images
+    // Remote patterns for external and local images (kept for compatibility)
     remotePatterns: [
       {
         protocol: 'https',
@@ -36,24 +36,16 @@ const nextConfig = {
         port: '3000',
         pathname: '/**',
       },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '8000',
+        pathname: '/**',
+      },
     ],
-
-    // Image device sizes for responsive optimization
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    
-    // Cache TTL for optimized images (1 hour)
-    minimumCacheTTL: 3600,
-    
-    // Image formats to support
-    formats: ['image/webp'],
-    
-    // Allow SVG images
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 
-  // Rewrite /uploads/* requests to backend in production
+  // Rewrite /uploads/* requests to backend
   async rewrites() {
     return [
       {
@@ -70,6 +62,9 @@ const nextConfig = {
   
   // Disable x-powered-by header
   poweredByHeader: false,
+  
+  // Trailing slash configuration - ensure consistent URLs
+  trailingSlash: false,
 };
 
 module.exports = nextConfig;
